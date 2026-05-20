@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva - Pousada Urca do Minhoto</title>
+    <style>
+        :root {
+            --navy: #0f2027;
+            --ocean: #203a43;
+            --teal: #2c5364;
+            --accent: #e4a853;
+            --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            --card-bg: #ffffff;
+            --gray-light: #f4f7f6;
+            --text-dark: #2d3748;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        /* Banner de Destaque com o Farol */
+        .hero-banner {
+            position: relative;
+            height: 200px;
+            background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80') center/cover;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(15,32,39,0.9) 15%, rgba(0,0,0,0.1));
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            color: white;
+        }
+
+        .hero-text h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-text p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #cbd5e0;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Galeria de Fotos da Região */
+        .gallery-section {
+            padding: 15px 20px 5px;
+            background: #fff;
+        }
+        .gallery-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #718096;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .gallery-item {
+            height: 65px;
+            border-radius: 6px;
+            cursor: pointer;
+            object-fit: cover;
+            transition: transform 0.2s, border-color 0.2s;
+            border: 2px solid transparent;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery-item.active {
+            border-color: var(--accent);
+        }
+
+        /* Área do Formulário */
+        .booking-form {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        input[type="text"], input[type="date"], select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: var(--text-dark);
+            background-color: #fff;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        .checkbox-card {
+            background: var(--gray-light);
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .checkbox-card input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--teal);
+            margin: 0;
+        }
+
+        .checkbox-card span {
+            font-size: 13px;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+
+        /* Resumo da Fatura */
+        .invoice-card {
+            background: #f8fafc;
+            border: 1px solid #edf2f7;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .invoice-title {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            color: var(--ocean);
+            font-weight: 700;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+
+        .invoice-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #4a5568;
+        }
+
+        .invoice-row.total-row {
+            border-top: 1px dashed #cbd5e0;
+            padding-top: 10px;
+            margin-top: 10px;
+            margin-bottom: 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .price-highlight {
+            color: #c0392b;
+            font-weight: 600;
+        }
+
+        /* Botão do WhatsApp */
+        .btn-whatsapp {
+            width: 100%;
+            background-color: #25d366;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 20px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #20ba5a;
+            transform: translateY(-1px);
+        }
+
+        .btn-whatsapp:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Banner Principal -->
+    <div class="hero-banner" id="heroImage">
+        <div class="hero-text">
+            <h1>Pousada Urca do Minhoto</h1>
+            <p>📍 Praia do Farol, São Bento do Norte - RN</p>
+        </div>
+    </div>
+
+    <!-- Mini Galeria Interativa da Região -->
+    <div class="gallery-section">
+        <div class="gallery-title">Conheça o nosso paraíso:</div>
+        <div class="gallery-grid">
+            <img class="gallery-item active" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" onclick="changeHero(this)" alt="Praia do Farol">
+            <img class="gallery-item" src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=600&q=80" onclick="changeHero(this)" alt="Farol de Santo Alberto">
+            <img class="gallery-item" src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80" onclick="changeHero(this)" alt="Ondas Urca do Minhoto">
+        </div>
+    </div>
+
+    <!-- Formulário -->
+    <div class="booking-form">
+        <div class="form-group">
+            <label for="nome">Nome do Hóspede Principal</label>
+            <input type="text" id="nome" placeholder="Ex: João Silva dos Santos">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="checkin">Check-in</label>
+                <input type="date" id="checkin">
+            </div>
+            <div class="form-group">
+                <label for="checkout">Check-out</label>
+                <input type="date" id="checkout">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="hospedes">Hóspedes no Quarto</label>
+            <select id="hospedes">
+                <option value="1">1 Adulto</option>
+                <option value="2" selected>2 Adultos</option>
+                <option value="3">3 Pessoas (Suíte com adicional)</option>
+                <option value="4">4 Pessoas (Suíte Família)</option>
+            </select>
+        </div>
+
+        <label class="checkbox-card" for="cafe">
+            <input type="checkbox" id="cafe">
+            <span><strong>Café da Manhã Premium</strong><br>Opcional artesanal com frutos da região (+R$40/dia por pessoa)</span>
+        </label>
+
+        <!-- Resumo Financeiro -->
+        <div class="invoice-card">
+            <div class="invoice-title">Demonstrativo da Estadia</div>
+            <div class="invoice-row">
+                <span>Total de Noites:</span>
+                <span id="resumo-diarias" style="font-weight: 600;">0</span>
+            </div>
+            <div class="invoice-row">
+                <span>Acomodação:</span>
+                <span id="resumo-valor-diarias">R$ 0,00</span>
+            </div>
+            <div class="invoice-row">
+                <span>Serviço de Café:</span>
+                <span id="resumo-cafe">R$ 0,00</span>
+            </div>
+            <div class="invoice-row total-row">
+                <span>Total Estimado:</span>
+                <span id="resumo-total" class="price-highlight">R$ 0,00</span>
+            </div>
+        </div>
+
+        <!-- Envio Integrado via API Pública do WhatsApp -->
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.503-5.714-1.458L0 24zm6.59-4.846c1.657.983 3.31 1.489 5.342 1.491 5.48.004 9.938-4.406 9.941-9.886.002-2.656-1.03-5.153-2.905-7.03C17.15 1.84 14.657 1.801 12.01 1.801c-5.48 0-9.94 4.407-9.943 9.887-.002 1.968.497 3.659 1.411 5.241l-.949 3.468 3.528-.944zm12.354-6.105c-.329-.165-1.947-.961-2.246-1.07-.298-.108-.517-.163-.734.164-.216.327-.838 1.07-1.026 1.286-.188.217-.377.243-.705.079-.328-.164-1.386-.511-2.64-1.63-1.012-.903-1.694-2.019-1.892-2.347-.198-.328-.021-.505.143-.668.148-.147.329-.384.494-.576.164-.191.219-.328.329-.546.11-.219.055-.411-.027-.575-.082-.164-.734-1.768-1.005-2.422-.264-.635-.533-.55-.734-.56-.19-.009-.408-.01-.626-.01-.218 0-.571.082-.871.411-.3.327-1.143 1.118-1.143 2.724 0 1.607 1.17 3.161 1.334 3.379.163.218 2.3 3.512 5.571 4.925.778.335 1.387.536 1.86.687.781.248 1.492.213 2.054.129.627-.094 1.947-.796 2.221-1.564.274-.768.274-1.427.192-1.564-.082-.137-.299-.219-.627-.384z"/></svg>
+            Confirmar Reserva no WhatsApp
+        </button>
+    </div>
+</div>
+
+<script>
+    // Inicialização automática das datas de entrada e saída
+    const dataAtual = new Date();
+    const dataAmanha = new Date(dataAtual);
+    dataAmanha.setDate(dataAtual.getDate() + 1);
+
+    document.getElementById('checkin').value = dataAtual.toISOString().split('T')[0];
+    document.getElementById('checkout').value = dataAmanha.toISOString().split('T')[0];
+
+    // Constantes financeiras reais da Pousada
+    const VALOR_BASE_QUARTO = 350;
+    const ADICIONAL_POR_PESSOA = 80;
+    const VALOR_DIARIO_CAFE = 40;
+    const WHATSAPP_POUSADA = "5584999999999"; // Substitua pelo número real da pousada (DDD + Número)
+
+    // Troca dinamicamente a foto de capa ao clicar na galeria
+    function changeHero(element) {
+        document.querySelectorAll('.gallery-item').forEach(img => img.classList.remove('active'));
+        element.classList.add('active');
+        document.getElementById('heroImage').style.backgroundImage = `url('${element.src}')`;
+    }
+
+    function atualizarCalculos() {
+        const entrada = new Date(document.getElementById('checkin').value);
+        const saida = new Date(document.getElementById('checkout').value);
+        const totalHospedes = parseInt(document.getElementById('hospedes').value);
+        const incluirCafe = document.getElementById('cafe').checked;
+
+        // Validação de datas inconsistentes
+        if (isNaN(entrada.getTime()) || isNaN(saida.getTime()) || saida <= entrada) {
+            document.getElementById('resumo-diarias').innerText = "0";
+            document.getElementById('resumo-valor-diarias').innerText = "R$ 0,00";
+            document.getElementById('resumo-cafe').innerText = "R$ 0,00";
+            document.getElementById('resumo-total').innerText = "Escolha datas válidas";
+            return null;
+        }
+
+        const noites = Math.ceil((saida - entrada) / (1000 * 60 * 60 * 24));
+        
+        // Regra de negócio: Preço base cobre até 2 pessoas. 3 e 4 pagam taxa extra.
+        let custoDiarioQuarto = VALOR_BASE_QUARTO;
+        if (totalHospedes > 2) {
+            custoDiarioQuarto += (totalHospedes - 2) * ADICIONAL_POR_PESSOA;
+        }
+        
+        const totalHospedagem = custoDiarioQuarto * noites;
+        const totalCafe = incluirCafe ? (VALOR_DIARIO_CAFE * totalHospedes * noites) : 0;
+        const valorFinal = totalHospedagem + totalCafe;
+
+        // Renderização no HTML
+        document.getElementById('resumo-diarias').innerText = noites;
+        document.getElementById('resumo-valor-diarias').innerText = `R$ ${totalHospedagem.toFixed(2).replace('.', ',')}`;
+        document.getElementById('resumo-cafe').innerText = `R$ ${totalCafe.toFixed(2).replace('.', ',')}`;
+        document.getElementById('resumo-total').innerText = `R$ ${valorFinal.toFixed(2).replace('.', ',')}`;
+
+        return { noites, totalHospedagem, totalCafe, valorFinal, totalHospedes, incluirCafe };
+    }
+
+    function enviarWhatsApp() {
+        const nomeCliente = document.getElementById('nome').value.trim();
+        const dadosCalculados = atualizarCalculos();
+
+        if (!nomeCliente) {
+            alert("Por favor, informe seu Nome Completo para prosseguir.");
+            return;
+        }
+        if (!dadosCalculados) {
+            alert("Ajuste as datas de check-in e check-out antes de enviar.");
+            return;
+        }
+
+        const dataIn = document.getElementById('checkin').value.split('-').reverse().join('/');
+        const dataOut = document.getElementById('checkout').value.split('-').reverse().join('/');
+
+        // Construção estruturada do texto para o atendente da pousada
+        const mensagemTexto = 
+`Olá, Pousada Urca do Minhoto! Gostaria de solicitar um agendamento:
+
+🏨 *Reserva: Pousada Urca do Minhoto*
+👤 *Hóspede:* ${nomeCliente}
+📅 *Check-in:* ${dataIn}
+📅 *Check-out:* ${dataOut}
+🌙 *Duração:* ${dadosCalculados.noites} noites
+👥 *Hóspedes:* ${dadosCalculados.totalHospedes} pessoa(s)
+☕ *Café da Manhã:* ${dadosCalculados.incluirCafe ? 'Sim, incluso' : 'Não incluso'}
+
+💰 *Valor Total Estimado:* R$ ${dadosCalculados.valorFinal.toFixed(2).replace('.', ',')}
+_(Aguardo confirmação de disponibilidade da suíte!)_`;
+
+        // Codifica os caracteres para o padrão URL
+        const mensagemCodificada = encodeURIComponent(mensagemTexto);
+        const urlLink = `https://api.whatsapp.com/send?phone=${WHATSAPP_POUSADA}&text=${mensagemCodificada}`;
+
+        // Redireciona para o aplicativo do WhatsApp
+        window.open(urlLink, '_blank');
+    }
+
+    // Monitoramento em tempo real
+    document.getElementById('checkin').addEventListener('change', atualizarCalculos);
+    document.getElementById('checkout').addEventListener('change', atualizarCalculos);
+    document.getElementById('hospedes').addEventListener('change', atualizarCalculos);
+    document.getElementById('cafe').addEventListener('change', atualizarCalculos);
+
+    // Inicialização da primeira carga
+    atualizarCalculos();
+</script>
+
+</body>
+</html>
